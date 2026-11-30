@@ -156,9 +156,10 @@
         <div class="post-media-stage" data-id="${p.id}">
           <span class="slide-counter">${slide + 1} / 4</span>
           <div class="carousel-track" style="transform: translateX(-${slide * 100}%)">
-            <!-- Slide 1: Bottle Photo + IG Shopping Tag -->
+            <!-- Slide 1: Bottle Photo + Dynamic ML Label + IG Shopping Tag -->
             <div class="carousel-slide">
               <img src="${p.image}" alt="${p.name}" class="hero-bottle-img" />
+              <span class="bottle-ml-overlay" style="top:${p.labelTop || "73%"}">${size.toUpperCase()}</span>
               <button class="shop-tag-pill" data-action="to-notes" data-id="${p.id}">
                 <span class="tag-dot"></span>
                 <span>No. ${p.number} ${p.name} · ₹${price} · View Notes</span>
