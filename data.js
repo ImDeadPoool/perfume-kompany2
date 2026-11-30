@@ -94,7 +94,7 @@ window.PERFUMES = [
     caption:
       "A rush of cold ocean mist meets bright Mediterranean bergamot and clean blue cedar. Effortless, sharp, and built to stay fresh from morning commute to late evening.",
     hashtags: ["#BleuMist", "#FreshScent", "#Aquatic", "#DailySignature"],
-    prices: { "30ml": 65, "50ml": 95, "100ml": 140 },
+    prices: { "30ml": 399, "50ml": 599, "100ml": 1299 },
     notes: {
       top: ["Iced Bergamot", "Sea Spray", "Crushed Mint"],
       heart: ["Blue Lavender", "Geranium Leaf", "Marine Accord"],
@@ -126,7 +126,7 @@ window.PERFUMES = [
     caption:
       "Pure, timeless elegance in crystal glass. Dewy white jasmine and pink peony melt into silky cashmere wood for a floral trail that feels light yet unforgettable.",
     hashtags: ["#EternaFlora", "#WhiteFloral", "#Jasmine", "#Elegant"],
-    prices: { "30ml": 70, "50ml": 99, "100ml": 145 },
+    prices: { "30ml": 399, "50ml": 599, "100ml": 1299 },
     notes: {
       top: ["Mandarin Blossom", "Crisp Pear", "Pink Pepper"],
       heart: ["White Jasmine", "Blooming Peony", "Damask Rose"],
@@ -158,7 +158,7 @@ window.PERFUMES = [
     caption:
       "Unapologetically bold. Sweet blood mandarin and spiced cinnamon collide with rich amber and supple golden leather—made for nights when you want to own the room.",
     hashtags: ["#OneBillion", "#SpicedAmber", "#NightOut", "#BoldScent"],
-    prices: { "30ml": 75, "50ml": 110, "100ml": 160 },
+    prices: { "30ml": 399, "50ml": 599, "100ml": 1299 },
     notes: {
       top: ["Blood Mandarin", "Grapefruit Zest", "Mint Leaf"],
       heart: ["Warm Cinnamon", "Spiced Rose", "Cardamom"],
@@ -190,7 +190,7 @@ window.PERFUMES = [
     caption:
       "Bright, playful, and full of contrast. Zesty green neroli and juicy pear meet a surprisingly warm, glowing base of white amber and bourbon vanilla.",
     hashtags: ["#Paradoxe", "#Neroli", "#Vibrant", "#ModernLuxury"],
-    prices: { "30ml": 72, "50ml": 105, "100ml": 152 },
+    prices: { "30ml": 399, "50ml": 599, "100ml": 1299 },
     notes: {
       top: ["Green Neroli", "Calabrian Bergamot", "Juicy Pear"],
       heart: ["Orange Blossom", "Jasmine Sambac", "Crushed Fig"],
@@ -222,7 +222,7 @@ window.PERFUMES = [
     caption:
       "Our crown jewel reserve. Luminous golden saffron and toasted vanilla bean wrapped in creamy sandalwood and smooth oud—crafted for unforgettable milestones.",
     hashtags: ["#10000Wishes", "#GoldenOud", "#Vanilla", "#SignatureReserve"],
-    prices: { "30ml": 80, "50ml": 118, "100ml": 175 },
+    prices: { "30ml": 399, "50ml": 599, "100ml": 1299 },
     notes: {
       top: ["Golden Saffron", "Champagne Pear", "Star Anise"],
       heart: ["Toasted Vanilla", "Velvet Amber", "Warm Praline"],

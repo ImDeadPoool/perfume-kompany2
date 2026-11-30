@@ -220,6 +220,8 @@ button {
 
 /* Main Stage */
 .main-stage {
+  min-width: 0;
+  width: 100%;
   padding-top: 20px;
   display: flex;
   flex-direction: column;
@@ -228,6 +230,8 @@ button {
 
 /* Search & Filter */
 .search-strip {
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1497,7 +1501,7 @@ button {
   .right-rail {
     display: none;
   }
-  .rail-wordmark,
+  .left-rail .rail-wordmark,
   .rail-btn span,
   .rail-footer {
     display: none;
@@ -1509,11 +1513,96 @@ button {
 
 @media (max-width: 720px) {
   .app-shell {
-    grid-template-columns: 1fr;
-    padding: 58px 12px 76px;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100vw;
+    padding: 62px 0 calc(76px + env(safe-area-inset-bottom, 0px));
+    gap: 0;
   }
   .left-rail {
     display: none;
+  }
+  .main-stage {
+    padding-top: 8px;
+    gap: 12px;
+  }
+  .search-strip {
+    padding: 0 12px;
+  }
+  .stories-tray {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+  .story-item {
+    min-width: 58px;
+  }
+  .story-ring {
+    width: 56px;
+    height: 56px;
+  }
+  .feed-view {
+    gap: 14px;
+  }
+  .post-card {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    min-width: 0;
+  }
+  .post-head {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .post-author {
+    min-width: 0;
+  }
+  .post-author-meta {
+    min-width: 0;
+  }
+  .post-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .conc-pill {
+    font-size: 0.66rem;
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .post-media-stage {
+    aspect-ratio: 4 / 5;
+  }
+  .shop-tag-pill {
+    font-size: 0.72rem;
+    padding: 6px 10px;
+    max-width: calc(100% - 28px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .post-actions {
+    padding: 10px 12px 6px;
+  }
+  .purchase-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .post-body {
+    padding: 2px 12px 14px;
+  }
+  .pyramid-slide,
+  .vibe-slide {
+    padding: 20px 16px;
+  }
+  .pyramid-title {
+    font-size: 1.55rem;
+  }
+  .vibe-quote {
+    font-size: 1.45rem;
   }
   .mobile-topbar {
     position: fixed;
@@ -1521,7 +1610,7 @@ button {
     left: 0;
     right: 0;
     height: 54px;
-    background: rgba(9, 9, 11, 0.92);
+    background: rgba(9, 9, 11, 0.94);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     padding: 0 14px;
@@ -1529,6 +1618,10 @@ button {
     align-items: center;
     justify-content: space-between;
     z-index: 40;
+  }
+  .mobile-topbar .rail-wordmark {
+    font-size: 1.25rem;
+    white-space: nowrap;
   }
   .mobile-brand,
   .mobile-actions {
@@ -1589,10 +1682,25 @@ button {
   .profile-header-card {
     grid-template-columns: 72px 1fr;
     gap: 14px;
-    padding: 16px;
+    padding: 16px 12px;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
   }
   .profile-big-avatar {
     width: 72px;
     height: 72px;
+  }
+  .ig-grid {
+    gap: 3px;
+  }
+  .grid-tile {
+    border-radius: 0;
+  }
+  .toast {
+    bottom: 72px;
+    width: calc(100% - 28px);
+    max-width: 360px;
+    text-align: center;
   }
 }

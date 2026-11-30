@@ -161,7 +161,7 @@
               <img src="${p.image}" alt="${p.name}" class="hero-bottle-img" />
               <button class="shop-tag-pill" data-action="to-notes" data-id="${p.id}">
                 <span class="tag-dot"></span>
-                <span>No. ${p.number} ${p.name} · $${price} · View Notes</span>
+                <span>No. ${p.number} ${p.name} · ₹${price} · View Notes</span>
               </button>
             </div>
 
@@ -242,7 +242,7 @@
                 )
                 .join("")}
             </div>
-            <button class="add-bag-btn" data-action="add-bag" data-id="${p.id}">Add · $${price}</button>
+            <button class="add-bag-btn" data-action="add-bag" data-id="${p.id}">Add · ₹${price}</button>
           </div>
         </div>
 
@@ -442,7 +442,7 @@
             <img src="${p.image}" alt="${p.name}" />
             <div class="grid-overlay">
               <strong>${p.name}</strong>
-              <span>$${p.prices["50ml"]} · 50ml</span>
+              <span>₹${p.prices["50ml"]} · 50ml</span>
               <span style="color:#fff;font-size:0.74rem;">♥ ${p.likes.toLocaleString()}</span>
             </div>
           </div>
@@ -510,14 +510,14 @@
           <img src="${item.image}" alt="${item.name}" />
           <div>
             <strong style="font-size:0.9rem;">${item.name}</strong>
-            <div style="font-size:0.75rem;color:var(--muted);">${item.size} · $${item.price}</div>
+            <div style="font-size:0.75rem;color:var(--muted);">${item.size} · ₹${item.price}</div>
             <div class="qty-ctrl">
               <button data-bag-dec="${idx}">−</button>
               <span>${item.qty}</span>
               <button data-bag-inc="${idx}">+</button>
             </div>
           </div>
-          <strong style="font-size:0.9rem;">$${item.price * item.qty}</strong>
+          <strong style="font-size:0.9rem;">₹${item.price * item.qty}</strong>
         </div>
       `
         )
@@ -561,7 +561,7 @@
 
     const subtotal = state.bag.reduce((s, i) => s + i.price * i.qty, 0);
     $("#bagFooter").innerHTML = `
-      <div class="subtotal-row"><span>Subtotal</span><strong>$${subtotal}</strong></div>
+      <div class="subtotal-row"><span>Subtotal</span><strong>₹${subtotal}</strong></div>
       <div style="font-size:0.74rem;color:var(--muted);">Includes ${state.selectedSamples.size} free 2ml discovery vial(s)</div>
       <button class="checkout-btn" id="checkoutBtn">${subtotal ? "Checkout Now" : "Add a Bottle to Checkout"}</button>
     `;
@@ -623,7 +623,7 @@
             <img src="${match.image}" alt="${match.name}" />
             <div>
               <strong style="display:block;">${match.name}</strong>
-              <span style="font-size:0.75rem;color:var(--muted);">${match.family} · $${match.prices["50ml"]}</span>
+              <span style="font-size:0.75rem;color:var(--muted);">${match.family} · ₹${match.prices["50ml"]}</span>
             </div>
           </div>
           <div style="display:flex;gap:8px;">
