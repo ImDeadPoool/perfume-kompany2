@@ -294,7 +294,6 @@
 
     container.querySelectorAll(".hashtag-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        $("#searchInput").value = btn.dataset.tag;
         state.search = btn.dataset.tag;
         setView("feed");
       });
@@ -397,20 +396,33 @@
   /* Views */
   function renderFeed() {
     const items = getFilteredPerfumes();
+    const filterBanner = state.search
+      ? `<div class="post-card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;">
+          <span>Filtered by <strong>#${state.search}</strong></span>
+          <button class="text-action" id="clearSearchBtn">Show all 5</button>
+        </div>`
+      : "";
     if (!items.length) {
-      feedView.innerHTML = `<div class="post-card" style="padding:36px;text-align:center;color:var(--muted);">No perfumes match "${state.search}". <button class="text-action" id="clearSearchBtn">Clear filter</button></div>`;
+      feedView.innerHTML = `<div class="post-card" style="padding:36px;text-align:center;color:var(--muted);">No perfumes match "${state.search}". <button class="text-action" id="clearSearchBtn">Show all 5</button></div>`;
       const clr = $("#clearSearchBtn");
       if (clr) {
         clr.onclick = () => {
           state.search = "";
           state.filter = "all";
-          $("#searchInput").value = "";
           renderAll();
         };
       }
       return;
     }
-    feedView.innerHTML = items.map(buildPostCardHTML).join("");
+    feedView.innerHTML = filterBanner + items.map(buildPostCardHTML).join("");
+    const clr = $("#clearSearchBtn");
+    if (clr) {
+      clr.onclick = () => {
+        state.search = "";
+        state.filter = "all";
+        renderAll();
+      };
+    }
     bindPostEvents(feedView);
   }
 
@@ -669,7 +681,6 @@
       .forEach((b) => {
         b.onclick = () => {
           state.search = b.dataset.noteFilter;
-          $("#searchInput").value = state.search;
           setView("feed");
         };
       });
@@ -699,21 +710,6 @@
   $("#brandHomeBtn").onclick = () => setView("feed");
   $("#mobileBrandBtn").onclick = () => setView("feed");
   $("#switchToGridBtn").onclick = () => setView(state.view === "grid" ? "feed" : "grid");
-
-  $("#filterChips").querySelectorAll(".chip").forEach((c) => {
-    c.addEventListener("click", () => {
-      $("#filterChips").querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
-      c.classList.add("active");
-      state.filter = c.dataset.filter;
-      setView("feed");
-    });
-  });
-
-  $("#searchInput").addEventListener("input", (e) => {
-    state.search = e.target.value;
-    if (state.view !== "feed") setView("feed");
-    else renderFeed();
-  });
 
   $("#openBagBtn").onclick = () => {
     renderBag();
