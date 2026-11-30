@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Perfume Kompany (@perfume.kompany) • Scent Feed &amp; Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Left Navigation Rail (Desktop) -->
+      <aside class="left-rail" aria-label="Primary navigation">
+        <div class="rail-brand" id="brandHomeBtn" role="button" tabindex="0">
+          <img src="assets/logo.jpg" alt="Perfume Kompany logo" class="rail-logo-img" />
+          <span class="rail-wordmark">Perfume Kompany</span>
+        </div>
+
+        <nav class="rail-nav">
+          <button class="rail-btn active" data-view="feed">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" /></svg>
+            <span>Feed</span>
+          </button>
+          <button class="rail-btn" data-view="grid">
+            <svg viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+            <span>Profile Grid</span>
+          </button>
+          <button class="rail-btn" id="openQuizBtn">
+            <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9" /><polygon points="10,14 15,9 14,15 9,14" /></svg>
+            <span>Scent Finder</span>
+          </button>
+          <button class="rail-btn" data-view="saved">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8 3.8 4.8 7 4.8c1.9 0 3.6 1 5 2.6 1.4-1.6 3.1-2.6 5-2.6 3.2 0 5.4 3.2 4.2 6.5-1.7 4.5-9.2 9.2-9.2 9.2Z" /></svg>
+            <span>Saved <em class="nav-pill" id="savedCountPill">0</em></span>
+          </button>
+          <button class="rail-btn" id="openBagBtn">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M6 7h12l1.2 13H4.8L6 7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+            <span>Bag <em class="nav-pill accent" id="bagCountPill">0</em></span>
+          </button>
+        </nav>
+
+        <div class="rail-footer">
+          <div class="purchase-popup hidden" id="purchasePopup" role="status" aria-live="polite"></div>
+        </div>
+      </aside>
+
+      <!-- Mobile Top Bar -->
+      <header class="mobile-topbar">
+        <div class="mobile-brand" id="mobileBrandBtn">
+          <img src="assets/logo.jpg" alt="Perfume Kompany logo" class="mobile-logo-img" />
+          <span class="rail-wordmark">Perfume Kompany</span>
+        </div>
+        <div class="mobile-actions">
+          <button class="icon-btn" id="mobileQuizBtn" title="Scent Finder" aria-label="Scent Finder">
+            <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9" /><polygon points="10,14 15,9 14,15 9,14" /></svg>
+          </button>
+          <button class="icon-btn bag-trigger" id="mobileBagBtn" title="Shopping Bag" aria-label="Shopping Bag">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M6 7h12l1.2 13H4.8L6 7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+            <span class="badge-dot" id="mobileBagBadge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Center Stage -->
+      <main class="main-stage">
+        <!-- Search & Filter Bar -->
+        <div class="search-strip">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" class="icon-sm"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search notes, moods, or perfumes (e.g. jasmine, oud, bergamot)..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="filter-chips" id="filterChips">
+            <button class="chip active" data-filter="all">All 5</button>
+            <button class="chip" data-filter="fresh">Fresh &amp; Aquatic</button>
+            <button class="chip" data-filter="floral">Luminous Floral</button>
+            <button class="chip" data-filter="bold">Bold &amp; Warm</button>
+            <button class="chip" data-filter="vibrant">Vibrant Citrus</button>
+          </div>
+        </div>
+
+        <!-- Stories Tray -->
+        <section class="stories-tray" id="storiesTray" aria-label="Scent Stories"></section>
+
+        <!-- View Containers -->
+        <section id="feedView" class="feed-view"></section>
+        <section id="gridView" class="grid-view hidden"></section>
+        <section id="savedView" class="feed-view hidden"></section>
+      </main>
+
+      <!-- Right Desktop Sidebar -->
+      <aside class="right-rail">
+        <div class="profile-mini">
+          <img src="assets/logo.jpg" alt="Perfume Kompany" class="mini-avatar" />
+          <div class="mini-meta">
+            <strong>perfume.kompany</strong>
+            <span>Extrait De Parfum House</span>
+          </div>
+          <button class="text-action" id="switchToGridBtn">View Grid</button>
+        </div>
+
+        <!-- Interactive 3-Tap Scent Finder Widget -->
+        <div class="quiz-card" id="sidebarQuizCard">
+          <div class="quiz-card-head">
+            <span class="eyebrow">3-Tap Scent Finder</span>
+            <button class="text-action" id="resetQuizBtn">Reset</button>
+          </div>
+          <div id="sidebarQuizBody"></div>
+        </div>
+
+        <!-- Explore by Note -->
+        <div class="suggested-card">
+          <div class="suggested-head">
+            <span>Explore by Note</span>
+            <span class="muted">Tap to filter</span>
+          </div>
+          <div class="suggested-list" id="suggestedNotesList"></div>
+        </div>
+
+        <p class="legal-note">
+          Perfume Kompany · Double-tap any photo to like · Swipe slides for scent notes · 2 free 2ml vials with every order
+        </p>
+      </aside>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button class="mob-nav-btn active" data-view="feed" title="Feed" aria-label="Feed">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" /></svg>
+        <span>Feed</span>
+      </button>
+      <button class="mob-nav-btn" data-view="grid" title="Profile Grid" aria-label="Profile Grid">
+        <svg viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+        <span>Grid</span>
+      </button>
+      <button class="mob-nav-btn" id="mobQuizNavBtn" title="Scent Quiz" aria-label="Scent Quiz">
+        <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9" /><polygon points="10,14 15,9 14,15 9,14" /></svg>
+        <span>Finder</span>
+      </button>
+      <button class="mob-nav-btn" data-view="saved" title="Saved" aria-label="Saved">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8 3.8 4.8 7 4.8c1.9 0 3.6 1 5 2.6 1.4-1.6 3.1-2.6 5-2.6 3.2 0 5.4 3.2 4.2 6.5-1.7 4.5-9.2 9.2-9.2 9.2Z" /></svg>
+        <span>Saved</span>
+      </button>
+    </nav>
+
+    <!-- Story Viewer Modal -->
+    <div class="modal-backdrop hidden" id="storyModal" role="dialog" aria-modal="true">
+      <div class="story-player">
+        <div class="story-progress-row" id="storyProgressRow"></div>
+        <div class="story-player-head">
+          <div class="story-author">
+            <img src="assets/logo.jpg" alt="Perfume Kompany logo" />
+            <div>
+              <strong>perfume.kompany</strong>
+              <span id="storyTagText">FEATURED</span>
+            </div>
+          </div>
+          <button class="close-x" id="closeStoryBtn" aria-label="Close story">&times;</button>
+        </div>
+        <div class="story-media-wrap" id="storyMediaWrap">
+          <img id="storyImg" src="" alt="" />
+          <div class="story-tap-left" id="storyPrevTap"></div>
+          <div class="story-tap-right" id="storyNextTap"></div>
+          <div class="story-caption-overlay">
+            <h3 id="storyTitle"></h3>
+            <p id="storySubtitle"></p>
+            <button class="story-cta-btn" id="storyCtaBtn"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div class="modal-backdrop hidden" id="postModal" role="dialog" aria-modal="true">
+      <div class="post-detail-modal">
+        <button class="close-x modal-float-close" id="closePostModalBtn" aria-label="Close post">&times;</button>
+        <div id="postModalContent"></div>
+      </div>
+    </div>
+
+    <!-- Scent Finder Quiz Modal -->
+    <div class="modal-backdrop hidden" id="quizModal" role="dialog" aria-modal="true">
+      <div class="quiz-modal-box">
+        <div class="quiz-modal-head">
+          <div>
+            <span class="eyebrow">Perfume Kompany</span>
+            <h2>Find Your Signature Scent</h2>
+          </div>
+          <button class="close-x" id="closeQuizModalBtn" aria-label="Close quiz">&times;</button>
+        </div>
+        <div id="quizModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Slide-Over Shopping Bag Drawer -->
+    <div class="drawer-backdrop hidden" id="bagDrawer">
+      <aside class="bag-panel" aria-label="Shopping Bag">
+        <div class="bag-head">
+          <h3>Your Scent Bag</h3>
+          <button class="close-x" id="closeBagBtn" aria-label="Close bag">&times;</button>
+        </div>
+        <div class="bag-items" id="bagItems"></div>
+        <div class="bag-samples" id="bagSamples"></div>
+        <div class="bag-footer" id="bagFooter"></div>
+      </aside>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
