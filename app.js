@@ -154,7 +154,7 @@
         </header>
 
         <div class="post-media-stage" data-id="${p.id}">
-          <span class="slide-counter">${slide + 1} / 3</span>
+          <span class="slide-counter">${slide + 1} / 4</span>
           <div class="carousel-track" style="transform: translateX(-${slide * 100}%)">
             <!-- Slide 1: Bottle Photo + IG Shopping Tag -->
             <div class="carousel-slide">
@@ -165,7 +165,16 @@
               </button>
             </div>
 
-            <!-- Slide 2: Scent Pyramid & Intensity -->
+            <!-- Slide 2: 30ml / 50ml / 100ml Bottle Size Lineup -->
+            <div class="carousel-slide">
+              <img src="${p.sizesImage}" alt="${p.name} 30ml, 50ml and 100ml bottles" class="sizes-lineup-img" />
+              <button class="shop-tag-pill" data-action="to-notes" data-id="${p.id}">
+                <span class="tag-dot"></span>
+                <span>30ml ₹${p.prices["30ml"]} · 50ml ₹${p.prices["50ml"]} · 100ml ₹${p.prices["100ml"]}</span>
+              </button>
+            </div>
+
+            <!-- Slide 3: Scent Pyramid & Intensity -->
             <div class="carousel-slide pyramid-slide">
               <div>
                 <span class="slide-eyebrow">Olfactory Pyramid</span>
@@ -212,7 +221,7 @@
           <button class="carousel-arrow prev" data-action="prev-slide" data-id="${p.id}" aria-label="Previous slide">‹</button>
           <button class="carousel-arrow next" data-action="next-slide" data-id="${p.id}" aria-label="Next slide">›</button>
           <div class="carousel-dots">
-            ${[0, 1, 2].map((i) => `<span class="c-dot ${i === slide ? "active" : ""}"></span>`).join("")}
+            ${[0, 1, 2, 3].map((i) => `<span class="c-dot ${i === slide ? "active" : ""}"></span>`).join("")}
           </div>
           <div class="heart-burst">♥</div>
         </div>
@@ -279,7 +288,7 @@
         else if (action === "prev-slide") changeSlide(id, -1);
         else if (action === "next-slide") changeSlide(id, 1);
         else if (action === "to-notes") {
-          state.slideIndex[id] = 1;
+          state.slideIndex[id] = 2;
           renderAll();
         } else if (action === "size") {
           state.selectedSizes[id] = btn.dataset.size;
@@ -389,7 +398,7 @@
 
   function changeSlide(id, delta) {
     const cur = state.slideIndex[id] || 0;
-    state.slideIndex[id] = (cur + delta + 3) % 3;
+    state.slideIndex[id] = (cur + delta + 4) % 4;
     renderAll();
   }
 

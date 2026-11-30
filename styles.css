@@ -476,6 +476,13 @@ button {
   will-change: transform;
 }
 
+.sizes-lineup-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #060608;
+}
+
 /* IG Shopping Tag Pill */
 .shop-tag-pill {
   position: absolute;
