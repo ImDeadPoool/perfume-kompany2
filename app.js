@@ -150,7 +150,7 @@
               <span class="post-sub">${p.location}</span>
             </div>
           </div>
-          <span class="conc-pill">${p.subtitle}</span>
+          <span class="conc-pill">${p.subtitle} · ${size.toUpperCase()}</span>
         </header>
 
         <div class="post-media-stage" data-id="${p.id}">
